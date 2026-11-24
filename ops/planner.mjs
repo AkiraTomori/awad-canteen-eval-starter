@@ -1,4 +1,4 @@
-// The planner: the agent loop of sessions 9–10, with the fake model service in place of the real model.
+// The planner: the agent loop of the LLM lectures, with the fake model service in place of the real model.
 // Same limits (12 tool calls, 90 s), same backend validator (src/validate.mjs), plus a retry policy towards the model.
 //   env: PORT, VERSION (v1 | v2: v2 adds a self-check model turn and EXTRA_MS of work), RETRY (none | naive | backoff),
 //        ATTEMPT_TIMEOUT_MS (backoff only, default 5000), PROVIDER, CATALOG, PRICE_IN / PRICE_OUT (USD per million tokens)

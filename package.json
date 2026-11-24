@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "CSC13114 IA#5 starter: the canteen assistant of sessions 9-11, with an eval harness for its rules assistant. Fictional data.",
+  "description": "CSC13114 IA#5 starter: the canteen assistant of the LLM and operations lectures, with an eval harness for its rules assistant. Fictional data.",
   "scripts": {
     "test": "node --test test/*.test.mjs",
     "ask": "node --env-file-if-exists=.env src/ask.mjs",

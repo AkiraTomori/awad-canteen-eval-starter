@@ -1,6 +1,6 @@
 // A FAKE model provider, for load and fault demos only. It does not call any model.
 // It answers like a tool-calling model would, turn by turn, with a latency we choose, and counts tokens.
-// The real agent (Claude Haiku through the CLI) is sessions 9 and 10; you cannot send it 3,000 requests in a lecture.
+// The real agent (Claude Haiku through the CLI) is in the LLM lectures; you cannot send it 3,000 requests in a lecture.
 //   env: PORT (4103), BASE_MIN_MS/BASE_MAX_MS (turn latency, default 250–650), SLOW_ONE_IN + SLOW_MS (every Nth call is slow),
 //        RATE_LIMIT (calls per second, then 429), FAULT_AFTER_S + FAULT_FOR_S + FAULT_RATE (503s for a while), LOOP_ON=v2 (requests from that prompt version never finish: the model keeps searching)
 import http from 'node:http';

@@ -1,8 +1,8 @@
 # IA#5 starter: an eval for the canteen's rules assistant
 
-CSC13114 · Advanced Web Application Development · HK1 2026–2027 · class 23KTPM1
+CSC13114 · Advanced Web Application Development · HK1 2026–2027 · classes CQ2023/3 and 23KTPM1
 
-This is the canteen app of sessions 9 and 10 (fictional data), with one LLM feature under test:
+This is the canteen app of the lectures on putting an LLM into the product and on non-determinism (fictional data), with one LLM feature under test:
 **the rules assistant**. A student asks a question about the canteen's rules; the backend retrieves
 three rules from `data/policies.md` (BM25, plain code), the model answers from them with quotes, and
 code checks that every quote really is in the rule it cites.
@@ -11,7 +11,7 @@ code checks that every quote really is in the rule it cites.
 npm run rules -- "Can I cancel a pre-order 30 minutes before pick-up?"
 ```
 
-Session 9 ran that question three times: the right rule, a real quote every time, and in one run the
+The lecture on putting an LLM into the product ran that question three times: the right rule, a real quote every time, and in one run the
 answer was **wrong**. A checked quote proves where the words came from, not the conclusion. Your job
 is to find out how often this feature is wrong, in which ways, at what cost to whom — with numbers
 you can defend — and to say what those numbers do and do not show.
@@ -35,7 +35,7 @@ question ──▶ retrieve (code) ──▶ the model ──▶ quotes checked 
 | `src/rag.mjs`, `src/prompts/rules-v1.md`, `data/policies.md` | the feature | what you evaluate; your **one change** goes here (step 5) |
 | `eval/run.mjs`, `eval/report.mjs`, `eval/lib.mjs` | **the tools — do not change** | run the cases, keep every answer, score them with your checks |
 | `eval/checks.mjs` | **yours** | the checks, in code. The starter has one, and it is not enough |
-| `eval/cases/examples.jsonl` | given | three worked examples, from session 9. They do not count as your cases |
+| `eval/cases/examples.jsonl` | given | three worked examples, from the lecture on putting an LLM into the product. They do not count as your cases |
 | `eval/cases/dev.jsonl`, `eval/cases/heldout.jsonl` | **yours** | your cases (step 2) |
 | `eval/data-*/policies.md` | **yours** | a copy of the rules with text that talks to the assistant, for injection cases |
 | `eval/out/` | written by the tools | every run, kept. **Commit it** |
