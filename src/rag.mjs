@@ -69,7 +69,10 @@ export function checkCitations(citations, chunks = CHUNKS) {
  * error is set when no answer came back (the provider failed, the time limit, an answer that is not the JSON shape).
  */
 export async function answerFromRules(q, { useRetrieval = true, k = DEFAULT_K, chunks = CHUNKS, timeoutMs = Number(process.env.RULES_TIMEOUT_S || 60) * 1000 } = {}) {
-  const found = useRetrieval ? retrieve(q, k, chunks) : [];
+  // When BM25 matches no word of the question (a question in Vietnamese, or in words the rules do not use), the model
+  // used to get "(none found)" and could only refuse. It now gets every rule instead: there are only ten.
+  const hits = useRetrieval ? retrieve(q, k, chunks) : [];
+  const found = useRetrieval && !hits.length ? chunks.map((c) => ({ ...c, score: 0 })) : hits;
   const context = found.map((c) => `[${c.id}] ${c.title}: ${c.text}`).join('\n');
   const system = readFileSync(PROMPT_FILE, 'utf8').trim();
   const prompt = (useRetrieval ? `Rules:\n${context || '(none found)'}\n\n` : '') + `Question: ${q}`;
