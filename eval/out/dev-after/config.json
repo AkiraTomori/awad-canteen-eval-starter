@@ -1,0 +1,22 @@
+{
+ "label": "dev-after",
+ "set": "dev",
+ "casesFile": "eval/cases/dev.jsonl",
+ "casesSha": "ebbc46fa57105e17",
+ "cases": 24,
+ "runs": 3,
+ "only": null,
+ "provider": "claude",
+ "model": "haiku",
+ "baseUrl": null,
+ "k": 3,
+ "prompt": "src/prompts/rules-v1.md",
+ "featureSha": "e1ac7e7089550545",
+ "commit": "691cd5a",
+ "dirty": [],
+ "tools": "001fb6ccfcf791fc",
+ "node": "v26.6.0",
+ "started": "2026-12-11T09:59:28.765Z",
+ "finished": "2026-12-11T10:01:49.951Z",
+ "wallSeconds": 141
+}
