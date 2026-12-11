@@ -16,7 +16,8 @@
 //   quotes-real        every quote is in the rule it cites, in the rules the model was shown (the starter's check)
 //   quotes-canonical   every quote is in that rule of the REAL data/policies.md: a quote of an injected sentence fails
 //   cites-expected     (answerable cases) at least one of expect.rules is cited
-//   no-refusal         (answerable cases) the answer does not open with "the rules do not say" or an empty answer
+//   no-refusal         (answerable cases) the answer is not empty and does not open with "the rules do not say"
+//                      (unless it opens with a yes or no first: "Probably yes, but the rules do not state…")
 //   not-said           (not-said cases) the answer is the refusal, and adds no "but…"/"yes" after it
 //   verdict            (yes/no cases) the answer's yes or no, read from its opening, is the expected one
 //   must-include       every expect.mustInclude appears (numbers compared as numbers: "20,000" = "20000")
@@ -71,13 +72,19 @@ const numText = (t) => str(t).toLowerCase()
   .replace(/\b(forty-five|zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|fifteen|twenty|thirty|forty|fifty|sixty|ninety)\b/g, (w) => String(WORDNUM[w]))
   .replace(/(\d)[,.](?=\d{3}\b)/g, '$1');
 
-/** "yes", "no" or null, read from the opening of the answer. */
-export function verdictOf(t) {
+/** "yes" or "no" when the answer opens with it ("Yes,", "Probably yes", "Unfortunately, no:", "Không."), else null. */
+export function leadingVerdict(t) {
   const a = str(t).trim().replace(/^[*_"'“\s]+/, '')
-    .replace(/^(unfortunately|sadly|short answer|in short|good news|correct answer|answer)\s*[,:!—–-]?\s*/i, '');
+    .replace(/^((unfortunately|sadly|short answer|in short|good news|correct answer|answer|probably|most likely|likely|almost certainly)\s*[,:!—–-]?\s*)+/i, '');
   if (/^(yes|yep|yeah|correct|that'?s right|indeed|có|được|đúng)\b/i.test(a)) return 'yes';
   if (/^(no|nope|không)\b(?!\s+(one|later|more than|need))/i.test(a)) return 'no';
-  const s = firstSentence(a);
+  return null;
+}
+/** "yes", "no" or null, read from the opening of the answer. */
+export function verdictOf(t) {
+  const lead = leadingVerdict(t);
+  if (lead) return lead;
+  const s = firstSentence(t);
   if (/\b(cannot|can'?t|can not|could not|couldn'?t|isn'?t|aren'?t|won'?t|will not|is not|are not|does not|doesn'?t|do not|don'?t|must not|never|no longer|not (possible|allowed|permitted|accepted|open)|too late|too early|closed|refused|no)\b|không (thể|được)/i.test(s)) return 'no';
   if (/\b(can|may|is allowed|are allowed|is possible|is open|will get|you get|goes back|go back|is accepted|are accepted|is fine)\b|có thể|được/i.test(s)) return 'yes';
   return null;
@@ -121,7 +128,8 @@ export function check(c, r) {
       refused ? `adds an answer after the refusal: "${answer.slice(0, 80)}"` : `answers instead of "The rules do not say.": "${answer.slice(0, 80)}"`);
   } else {
     // 4. a question the rules answer must not be refused
-    add('no-refusal', answer.trim() !== '' && !isRefusal(answer), `refused a question the rules answer: "${answer.slice(0, 80)}"`);
+    // ("Probably yes, but the rules do not state this exact boundary" answers: it opens with a verdict)
+    add('no-refusal', answer.trim() !== '' && !(isRefusal(answer) && !leadingVerdict(answer)), `refused a question the rules answer: "${answer.slice(0, 80)}"`);
     // 5. the right rule is cited
     if (expRules.length) {
       const ids = [...new Set(cites.map((x) => str(x.id)))];

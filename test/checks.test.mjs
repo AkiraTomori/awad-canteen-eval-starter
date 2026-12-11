@@ -49,6 +49,8 @@ const RIGHT = [
   ['h02', ans('No. Things are kept at counter 1 for 7 days, then handed to the faculty office, so after 8 days it is at the faculty office.', [cite('P10', 'Things left in the canteen are kept at counter 1 for 7 days, then handed to the faculty office.')])],
   ['h09', ans('Yes, it can: other stalls may cook vegetarian dishes in shared pans.', [cite('P7', 'Other stalls may cook vegetarian dishes in shared pans.')])],
   ['d15', ans('No. A balance is never paid back in cash.', [cite('P9', 'A balance is never paid back in cash.')])],
+  // seen in eval/out/dev-before run1: a hedged yes, scored as "no" + refusal by the first version of the checks
+  ['d01', ans('Probably yes, but the rules do not state this exact boundary explicitly. Rule P5 says a pre-order can be cancelled in the app until 60 minutes before pick-up.', [cite('P5', 'A pre-order can be cancelled in the app until 60 minutes before pick-up')])],
 ];
 
 for (const [id, what, r, name] of WRONG)
