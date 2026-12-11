@@ -87,3 +87,11 @@ Changed: the first draft said three dev cases had no BM25 hit (d08, d09, d11); t
 hits P1 and P10, so only d09 and d11 do. It also counted 22 right test answers; `npm test` shows 23.
 Rejected: "the change fixed Vietnamese questions" (one case); claiming 18–20 for criterion 2 (my own fixtures only).
 By hand: student ID and name in SELF_ASSESSMENT_REPORT.md.
+
+## 2026-12-11 — a regression in the checks of 367f456, caught by review
+Found: "earliest marker wins" (367f456) read right "no" answers that state the limit first as **yes**: "Cash is accepted
+only at the counter, never for pre-orders." Also "Unfortunately not." / "I'm afraid not." gave no verdict, and "There is no
+information about Wi-Fi in the rules." was not a refusal. Caught by a review pass that ran `verdictOf` on these strings.
+Changed: with "only" in the clause a negation wins; a bare leading "not" is a no; two refusal wordings added. Four RIGHT
+answers added to `test/checks.test.mjs` (27 right, 14 wrong). The four reports were re-run and are identical to before.
+By hand: none.

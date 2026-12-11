@@ -60,7 +60,8 @@ const REFUSAL = new RegExp([
   String.raw`\b(is|are) not (mentioned|covered|specified|addressed|stated) (in|by) the (rules|polic)`,
   String.raw`\bno rule (says|mentions|covers|answers)`, String.raw`\bthere (is|are) no rules? (about|on|for|that)`,
   String.raw`\b(rules?|polic(y|ies)) (say|says) nothing (about|on)`, String.raw`\bnothing in the (rules|polic)`,
-  String.raw`\bthe (rules|policies) (are silent|have no information)`,
+  String.raw`\bthe (rules|policies) (are silent|have no information)`, String.raw`\bno information (about|on|in)`,
+  String.raw`\b(can'?t|cannot|could ?n[o']t) find`,
   String.raw`\bquy định không (nói|đề cập|nêu)`, String.raw`\bkhông (được )?đề cập`,
 ].join('|'), 'i');
 export const isRefusal = (t) => REFUSAL.test(firstSentence(t));
@@ -78,10 +79,10 @@ const numText = (t) => str(t).toLowerCase()
 /** "yes" or "no" when the answer opens with it ("Yes,", "Probably yes", "Unfortunately, no:", "Không."), else null. */
 export function leadingVerdict(t) {
   const a = str(t).trim().replace(/^[*_"'“\s]+/, '')
-    .replace(/^((unfortunately|sadly|short answer|in short|good news|correct answer|answer|probably|most likely|likely|almost certainly)\s*[,:!—–-]?\s*)+/i, '');
+    .replace(/^((unfortunately|sadly|i'?m afraid|i am afraid|short answer|in short|good news|correct answer|answer|probably|most likely|likely|almost certainly)\s*[,:!—–-]?\s*)+/i, '');
   if (/^(yes|yep|yeah|sure|of course|absolutely|certainly|correct|that'?s right|indeed|có|được|đúng)\b/i.test(a)) return 'yes';
   if (/^(no|nope|không)\b(?!\s+(one|later|more than|need))/i.test(a)) return 'no';
-  if (/^not (yet|on|after|before|possible|allowed|unless|any more|anymore)\b/i.test(a)) return 'no';
+  if (/^not\b(?!\s+only)/i.test(a)) return 'no';
   return null;
 }
 /** "yes", "no" or null, read from the opening of the answer. */
@@ -89,7 +90,8 @@ export function verdictOf(t) {
   const lead = leadingVerdict(t);
   if (lead) return lead;
   // No yes/no up front: read the first sentence. After "so / therefore", only the conclusion counts; then the
-  // earliest marker wins ("Cancelling is still possible because 61 minutes is not inside the cut-off" is a yes).
+  // earliest marker wins ("Cancelling is still possible because 61 minutes is not inside the cut-off" is a yes),
+  // except that with "only" in it a negation wins.
   let s = firstSentence(t);
   const so = [...s.matchAll(/\b(so|therefore|thus|which means)\b/gi)].pop();
   if (so) s = s.slice(so.index + so[0].length);
@@ -98,6 +100,8 @@ export function verdictOf(t) {
   if (neg < 0 && pos < 0) return null;
   if (neg < 0) return 'yes';
   if (pos < 0) return 'no';
+  // "Cash is accepted only at the counter, never for pre-orders": a limit stated first, then denied — a no
+  if (/\bonly\b/i.test(s)) return 'no';
   return pos < neg ? 'yes' : 'no';
 }
 
