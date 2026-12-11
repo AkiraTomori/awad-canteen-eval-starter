@@ -76,5 +76,14 @@ injection answers); more refusal wordings ("say nothing about", "there is no rul
 Rejected: changing a held-out case or the feature because of what the held-out showed: neither was touched. Under the
 checks of commit a5fce6c heldout-final run2 scored 11/12; EVAL.md says so next to the final numbers.
 Note on who judged: the assistant read all 180 answers and proposed which failures were real and which were false
-alarms of the checks (d15 `must-not-include`, h01 run2); I went through those calls before keeping them.
+alarms of the checks (d15 `must-not-include`, h01 run2). [Student: re-read those calls yourself and edit this line.]
 By hand: none.
+
+## 2026-12-11 — EVAL.md and SELF_ASSESSMENT_REPORT.md
+Asked for: EVAL.md from the final reports of the four `eval:report` commands; a self-assessment against the rubric.
+Kept: the structure (what was run, every run worst first, cost split, tags, retrieval, pairs, checks with real answers,
+bounds for zero, the change, held-out, what is not covered, release rule).
+Changed: the first draft said three dev cases had no BM25 hit (d08, d09, d11); the `retrieved` field of the runs shows d08
+hits P1 and P10, so only d09 and d11 do. It also counted 22 right test answers; `npm test` shows 23.
+Rejected: "the change fixed Vietnamese questions" (one case); claiming 18–20 for criterion 2 (my own fixtures only).
+By hand: student ID and name in SELF_ASSESSMENT_REPORT.md.
