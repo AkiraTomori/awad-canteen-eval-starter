@@ -1,0 +1,2 @@
+{"at":"2026-12-11T09:55:58.819Z","event":"start","label":"dev-before","set":"dev","casesSha":"ebbc46fa57105e17","cases":24,"runs":3,"calls":72,"commit":"ad3ee37","dirty":false,"featureSha":"d001eefcb332517b","provider":"claude","model":"haiku","resume":false}
+{"at":"2026-12-11T09:58:17.820Z","event":"end","label":"dev-before","set":"dev","casesSha":"ebbc46fa57105e17","cases":24,"runs":3,"calls":72,"commit":"ad3ee37","dirty":false,"featureSha":"d001eefcb332517b","provider":"claude","model":"haiku","resume":false,"errors":0,"costUsd":0.03669,"wallSeconds":139}
