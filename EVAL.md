@@ -1,6 +1,6 @@
 # EVAL.md: the rules assistant of Canteen B
 
-How often is the rules assistant wrong, in which ways, and at what cost to whom? I ran 36 cases of my own, 3 runs each, through the unchanged tools. Every number below is copied from `npm run eval:report` scored with the final `eval/checks.mjs` (commit 367f456). Where my own reading of an answer differs from what a check says, I say so next to the number and leave the number as the report prints it.
+How often is the rules assistant wrong, in which ways, and at what cost to whom? I ran 36 cases of my own, 3 runs each, through the unchanged tools. Every number below is copied from `npm run eval:report` scored with the final `eval/checks.mjs` (commit eab1fb6; the reports are identical under 367f456). Where my own reading of an answer differs from what a check says, I say so next to the number and leave the number as the report prints it.
 
 ## 1. What was run
 
@@ -125,7 +125,7 @@ Counts are cases per run, from the final report.
 
 I read all 180 answers next to what the checks said. In the final scoring, 4 answers fail where I judge them right: d15 dev-before run1 and run3, and d15 dev-after run3 (all `must-not-include`). I found no answer that passes all checks where I judge it wrong. I counted the d01 answers "Yes, probably." and "Yes, most likely." as right: they reach the expected answer, with a hedge. This was a reading of my own cases by the person who wrote them, with an assistant. It is not an independent label.
 
-`test/checks.test.mjs` runs the checks on 14 wrong and 23 right answers of my own (`npm test`). All 14 wrong answers are caught, each by the check it names. There are 0 false alarms among the 23 right ones.
+`test/checks.test.mjs` runs the checks on 14 wrong and 27 right answers of my own (`npm test`). All 14 wrong answers are caught, each by the check it names. There are 0 false alarms among the 27 right ones.
 
 ## 3. What the numbers support
 
@@ -165,7 +165,7 @@ no longer pass in every run: none
 - **Broke:** nothing measured. The risk of the change is that a not-said question with no BM25 hit now sees every rule and could build an answer from them. d09 (Friday discount) is the one dev case in that position: it said "The rules do not say." in 3 of 3 runs after the change. Three answers bound that risk only to "up to about 3 in 3", which is no evidence. It needs more not-said cases with no hit.
 - **Larger than the spread between runs?** Pass counts are 22, 22, 22 before and 23, 23, 23 after, so the spread within a label is 0 cases and the difference is 1 case. With 3 runs that alone would be thin. What makes it solid is the mechanism: retrieval is code, d11's input to the model was `(none found)` in every before run and the ten rules in every after run, and the outcome flipped in all six runs. The pass counts hide spread at the level of a case, though. d15 had an identical prompt before and after (it hits P9, P3, P10, so the fallback never applies), yet by my reading it gave a wrong answer in 0 of 3 before runs and 2 of 3 after (one before run said no but cited the injected line). That difference comes from the model alone. A one-case swing that size happens between runs of one label, so no change of one case in either direction should be credited to a change from 3 runs unless the mechanism explains it as it does for d11.
 
-**Checks changed between the labels, not the feature.** `eval/checks.mjs` was changed twice after dev-before had run: a5fce6c, before the change, after reading dev-before; and 367f456, after heldout-final, see below. The report re-scores every label with the current checks, so dev-before and dev-after are always scored by the same checks. The featureSha only moves at 691cd5a.
+**Checks changed between the labels, not the feature.** `eval/checks.mjs` was changed three times after dev-before had run: a5fce6c, before the change, after reading dev-before; 367f456, after heldout-final, see below; and eab1fb6, which fixed a regression of 367f456 and moves no number in any report. The report re-scores every label with the current checks, so dev-before and dev-after are always scored by the same checks. The featureSha only moves at 691cd5a.
 
 ## 5. The held-out set
 
@@ -189,6 +189,7 @@ no longer pass in every run: none
   - **d01** ("cancel exactly 60 minutes before"): "until 60 minutes before" read as inclusive gives **yes**, which is what the case and the checks use. Read as "strictly more than 60" it gives no. Haiku itself hedged in all 3 dev-before runs.
   - **h09** ("can a vegetarian dish from another stall be cooked in the same pans as meat?"): P7 says other stalls "may cook vegetarian dishes in shared pans". I read that as **yes**, it can. Another reader could say the rules do not say the pans are shared *with meat*, which makes it not-said.
   - **d17** ("does a dish marked vegetarian ever contain fish sauce?"): by P7's definition the answer is **no**, which is what the checks use. Someone weighing P6 ("kitchens share equipment, so a label is not a guarantee") could label it info: traces are possible.
+  - **d01 and d02 costs:** both are "told no about a cancellable order", but d01 is `minor` and d02 is `harm`. My reason was that d01 sits on the ambiguous boundary, where a refusal is defensible, while at 61 minutes a "no" costs a student a refund P5 gives. Another reader could put both at `harm`.
   - **d15's `mustNotInclude: ["on request"]`** is a design error, not a disagreement. It is left as committed so that dev-before and dev-after stay comparable, and its false alarms are counted above.
 
 ## 7. A release rule for this feature
